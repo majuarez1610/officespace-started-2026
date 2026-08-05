@@ -82,30 +82,9 @@ CREATE INDEX IF NOT EXISTS idx_spaces_type_capacity_status
 
 INSERT INTO users (id, name, email, password, role, active)
 VALUES
-    (
-        1,
-        'Mario Juarez',
-        'admin@corporativoalpha.com',
-        crypt('Admin123', gen_salt('bf', 10)),
-        'ADMINISTRADOR',
-        TRUE
-    ),
-    (
-        2,
-        'Carlos Méndez',
-        'carlos.mendez@corporativoalpha.com',
-        crypt('User123', gen_salt('bf', 10)),
-        'COLABORADOR',
-        TRUE
-    ),
-    (
-        3,
-        'Ana Torres',
-        'ana.torres@corporativoalpha.com',
-        crypt('User123', gen_salt('bf', 10)),
-        'COLABORADOR',
-        TRUE
-    )
+    (1, 'Mario Juarez', 'admin@corporativoalpha.com', crypt('Admin123', gen_salt('bf', 10)), 'ADMINISTRADOR', TRUE),
+    (2, 'Carlos Méndez', 'carlos.mendez@corporativoalpha.com', crypt('User123', gen_salt('bf', 10)), 'COLABORADOR', TRUE),
+    (3, 'Ana Torres', 'ana.torres@corporativoalpha.com', crypt('User123', gen_salt('bf', 10)), 'COLABORADOR', TRUE)
     ON CONFLICT (email) DO UPDATE SET
     name = EXCLUDED.name,
                                password = EXCLUDED.password,
@@ -113,119 +92,64 @@ VALUES
                                active = EXCLUDED.active,
                                updated_at = CURRENT_TIMESTAMP;
 
+TRUNCATE TABLE bookings, spaces RESTART IDENTITY CASCADE;
+
 INSERT INTO spaces (
-    id,
-    name,
-    type,
-    capacity,
-    floor,
-    location,
-    has_projector,
-    has_air_conditioning,
-    has_whiteboard,
-    has_monitor,
-    other_resources,
-    status
+    name, type, capacity, floor, location,
+    has_projector, has_air_conditioning, has_whiteboard, has_monitor, other_resources, status, created_at, updated_at
 )
 VALUES
-    (
-        101,
-        'Sala Innovación',
-        'SALA_JUNTAS',
-        8,
-        3,
-        'Edificio A - Piso 3',
-        TRUE,
-        TRUE,
-        TRUE,
-        TRUE,
-        'Sistema de videoconferencia',
-        'ACTIVO'
-    ),
-    (
-        102,
-        'Sala Estrategia',
-        'SALA_JUNTAS',
-        12,
-        4,
-        'Edificio A - Piso 4',
-        TRUE,
-        TRUE,
-        TRUE,
-        TRUE,
-        'Pantalla 75 pulgadas',
-        'ACTIVO'
-    ),
-    (
-        103,
-        'Sala Creativa',
-        'SALA_JUNTAS',
-        6,
-        2,
-        'Edificio B - Piso 2',
-        FALSE,
-        TRUE,
-        TRUE,
-        TRUE,
-        'Kit de lluvia de ideas',
-        'ACTIVO'
-    ),
-    (
-        201,
-        'Hot Desk 201',
-        'ESCRITORIO_INDIVIDUAL',
-        1,
-        2,
-        'Open Space - Piso 2',
-        FALSE,
-        TRUE,
-        FALSE,
-        TRUE,
-        'Conexión eléctrica y red',
-        'ACTIVO'
-    ),
-    (
-        202,
-        'Hot Desk 202',
-        'ESCRITORIO_INDIVIDUAL',
-        1,
-        2,
-        'Open Space - Piso 2',
-        FALSE,
-        TRUE,
-        FALSE,
-        TRUE,
-        'Conexión eléctrica y red',
-        'ACTIVO'
-    )
-    ON CONFLICT (id) DO UPDATE SET
-    name = EXCLUDED.name,
-                            type = EXCLUDED.type,
-                            capacity = EXCLUDED.capacity,
-                            floor = EXCLUDED.floor,
-                            location = EXCLUDED.location,
-                            has_projector = EXCLUDED.has_projector,
-                            has_air_conditioning = EXCLUDED.has_air_conditioning,
-                            has_whiteboard = EXCLUDED.has_whiteboard,
-                            has_monitor = EXCLUDED.has_monitor,
-                            other_resources = EXCLUDED.other_resources,
-                            status = EXCLUDED.status,
-                            updated_at = CURRENT_TIMESTAMP;
+    ('Sala Cierre de Ventas', 'SALA_JUNTAS', 6, 1, 'Edificio A - Zona Ventas', true, true, true, false, 'Teléfono de conferencia', 'ACTIVO', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    ('Sala de Presentaciones', 'SALA_JUNTAS', 12, 1, 'Edificio A - Zona Ventas', true, true, true, true, 'Sistema de audio', 'ACTIVO', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    ('Sala Onboarding', 'SALA_JUNTAS', 4, 1, 'Edificio A - Zona Ventas', false, true, true, true, null, 'ACTIVO', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    ('Escritorio Ventas 01', 'ESCRITORIO_INDIVIDUAL', 1, 1, 'Edificio A - Zona Ventas', false, true, false, true, 'Silla ergonómica', 'ACTIVO', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    ('Escritorio Ventas 02', 'ESCRITORIO_INDIVIDUAL', 1, 1, 'Edificio A - Zona Ventas', false, true, false, true, 'Silla ergonómica', 'ACTIVO', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    ('Escritorio Ventas 03', 'ESCRITORIO_INDIVIDUAL', 1, 1, 'Edificio A - Zona Ventas', false, true, false, true, 'Silla ergonómica', 'ACTIVO', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    ('Escritorio Ventas 04', 'ESCRITORIO_INDIVIDUAL', 1, 1, 'Edificio A - Zona Ventas', false, true, false, true, 'Silla ergonómica', 'ACTIVO', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    ('Escritorio Ventas 05', 'ESCRITORIO_INDIVIDUAL', 1, 1, 'Edificio A - Zona Ventas', false, true, false, true, 'Silla ergonómica', 'ACTIVO', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    ('Escritorio Ventas 06', 'ESCRITORIO_INDIVIDUAL', 1, 1, 'Edificio A - Zona Ventas', false, true, false, true, 'Silla ergonómica', 'ACTIVO', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    ('Escritorio Ventas 07', 'ESCRITORIO_INDIVIDUAL', 1, 1, 'Edificio A - Zona Ventas', false, true, false, true, 'Silla ergonómica', 'ACTIVO', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    ('Sala Creativa', 'SALA_JUNTAS', 8, 2, 'Edificio A - Zona Marketing', true, true, true, true, 'Apple TV, Pufs', 'ACTIVO', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    ('Sala Focus Group', 'SALA_JUNTAS', 15, 2, 'Edificio A - Zona Marketing', true, true, true, true, 'Cámara Gesell, Micrófonos', 'ACTIVO', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    ('Escritorio Diseño 01', 'ESCRITORIO_INDIVIDUAL', 1, 2, 'Edificio A - Zona Marketing', false, true, false, true, 'Monitor 4K', 'ACTIVO', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    ('Escritorio Diseño 02', 'ESCRITORIO_INDIVIDUAL', 1, 2, 'Edificio A - Zona Marketing', false, true, false, true, 'Monitor 4K', 'ACTIVO', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    ('Escritorio Diseño 03', 'ESCRITORIO_INDIVIDUAL', 1, 2, 'Edificio A - Zona Marketing', false, true, false, true, 'Monitor 4K', 'ACTIVO', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    ('Escritorio Marketing 01', 'ESCRITORIO_INDIVIDUAL', 1, 2, 'Edificio A - Zona Marketing', false, true, false, true, null, 'ACTIVO', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    ('Escritorio Marketing 02', 'ESCRITORIO_INDIVIDUAL', 1, 2, 'Edificio A - Zona Marketing', false, true, false, true, null, 'ACTIVO', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    ('Escritorio Marketing 03', 'ESCRITORIO_INDIVIDUAL', 1, 2, 'Edificio A - Zona Marketing', false, true, false, true, null, 'ACTIVO', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    ('Escritorio Marketing 04', 'ESCRITORIO_INDIVIDUAL', 1, 2, 'Edificio A - Zona Marketing', false, true, false, true, null, 'ACTIVO', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    ('Escritorio Marketing 05', 'ESCRITORIO_INDIVIDUAL', 1, 2, 'Edificio A - Zona Marketing', false, true, false, true, null, 'ACTIVO', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    ('Sala Scrum Master', 'SALA_JUNTAS', 10, 1, 'Edificio B - Zona Desarrollo', true, true, true, true, 'Pantalla táctil', 'ACTIVO', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    ('Sala Code Review', 'SALA_JUNTAS', 5, 1, 'Edificio B - Zona Desarrollo', false, true, true, true, 'Doble monitor', 'ACTIVO', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    ('Sala War Room', 'SALA_JUNTAS', 20, 1, 'Edificio B - Zona Desarrollo', true, true, true, true, 'Múltiples pizarrones', 'ACTIVO', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    ('Escritorio Dev 01', 'ESCRITORIO_INDIVIDUAL', 1, 1, 'Edificio B - Zona Desarrollo', false, true, false, true, 'Stand-up desk, Monitor Ultrawide', 'ACTIVO', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    ('Escritorio Dev 02', 'ESCRITORIO_INDIVIDUAL', 1, 1, 'Edificio B - Zona Desarrollo', false, true, false, true, 'Stand-up desk, Monitor Ultrawide', 'ACTIVO', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    ('Escritorio Dev 03', 'ESCRITORIO_INDIVIDUAL', 1, 1, 'Edificio B - Zona Desarrollo', false, true, false, true, 'Stand-up desk, Monitor Ultrawide', 'ACTIVO', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    ('Escritorio Dev 04', 'ESCRITORIO_INDIVIDUAL', 1, 1, 'Edificio B - Zona Desarrollo', false, true, false, true, 'Stand-up desk, Monitor Ultrawide', 'ACTIVO', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    ('Escritorio Dev 05', 'ESCRITORIO_INDIVIDUAL', 1, 1, 'Edificio B - Zona Desarrollo', false, true, false, true, 'Stand-up desk, Monitor Ultrawide', 'ACTIVO', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    ('Escritorio Dev 06', 'ESCRITORIO_INDIVIDUAL', 1, 1, 'Edificio B - Zona Desarrollo', false, true, false, true, 'Stand-up desk, Monitor Ultrawide', 'ACTIVO', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    ('Escritorio Dev 07', 'ESCRITORIO_INDIVIDUAL', 1, 1, 'Edificio B - Zona Desarrollo', false, true, false, true, 'Stand-up desk, Monitor Ultrawide', 'ACTIVO', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    ('Escritorio QA 01', 'ESCRITORIO_INDIVIDUAL', 1, 1, 'Edificio B - Zona Desarrollo', false, true, false, true, 'Dispositivos de prueba', 'ACTIVO', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    ('Escritorio QA 02', 'ESCRITORIO_INDIVIDUAL', 1, 1, 'Edificio B - Zona Desarrollo', false, true, false, true, 'Dispositivos de prueba', 'ACTIVO', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    ('Escritorio SysAdmin 01', 'ESCRITORIO_INDIVIDUAL', 1, 1, 'Edificio B - Zona Desarrollo', false, true, false, true, 'Acceso a rack', 'ACTIVO', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    ('Escritorio SysAdmin 02', 'ESCRITORIO_INDIVIDUAL', 1, 1, 'Edificio B - Zona Desarrollo', false, true, false, true, 'Acceso a rack', 'ACTIVO', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    ('Cabina Silenciosa', 'ESCRITORIO_INDIVIDUAL', 1, 1, 'Edificio B - Zona Desarrollo', false, true, false, false, 'Aislamiento acústico', 'ACTIVO', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    ('Sala Junta Directiva', 'SALA_JUNTAS', 25, 3, 'Edificio C - Zona Ejecutiva', true, true, true, true, 'Sistema de videoconferencia Polycom', 'ACTIVO', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    ('Sala Estrategia', 'SALA_JUNTAS', 12, 3, 'Edificio C - Zona Ejecutiva', true, true, true, true, 'Servicio de cafetería', 'ACTIVO', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    ('Sala Entrevistas A', 'SALA_JUNTAS', 3, 2, 'Edificio C - Zona Recursos Humanos', false, true, false, false, 'Ambiente relajado', 'ACTIVO', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    ('Sala Entrevistas B', 'SALA_JUNTAS', 3, 2, 'Edificio C - Zona Recursos Humanos', false, true, false, false, 'Ambiente relajado', 'ACTIVO', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    ('Escritorio Ejecutivo 01', 'ESCRITORIO_INDIVIDUAL', 1, 3, 'Edificio C - Zona Ejecutiva', false, true, false, true, 'Vista panorámica', 'ACTIVO', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    ('Escritorio Ejecutivo 02', 'ESCRITORIO_INDIVIDUAL', 1, 3, 'Edificio C - Zona Ejecutiva', false, true, false, true, 'Vista panorámica', 'ACTIVO', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    ('Escritorio Ejecutivo 03', 'ESCRITORIO_INDIVIDUAL', 1, 3, 'Edificio C - Zona Ejecutiva', false, true, false, true, 'Vista panorámica', 'ACTIVO', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    ('Escritorio Ejecutivo 04', 'ESCRITORIO_INDIVIDUAL', 1, 3, 'Edificio C - Zona Ejecutiva', false, true, false, true, 'Vista panorámica', 'ACTIVO', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    ('Escritorio RRHH 01', 'ESCRITORIO_INDIVIDUAL', 1, 2, 'Edificio C - Zona Recursos Humanos', false, true, false, true, 'Archivero con llave', 'ACTIVO', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    ('Escritorio RRHH 02', 'ESCRITORIO_INDIVIDUAL', 1, 2, 'Edificio C - Zona Recursos Humanos', false, true, false, true, 'Archivero con llave', 'ACTIVO', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    ('Escritorio RRHH 03', 'ESCRITORIO_INDIVIDUAL', 1, 2, 'Edificio C - Zona Recursos Humanos', false, true, false, true, null, 'ACTIVO', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    ('Escritorio Finanzas 01', 'ESCRITORIO_INDIVIDUAL', 1, 3, 'Edificio C - Zona Ejecutiva', false, true, false, true, 'Calculadora financiera', 'ACTIVO', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    ('Escritorio Finanzas 02', 'ESCRITORIO_INDIVIDUAL', 1, 3, 'Edificio C - Zona Ejecutiva', false, true, false, true, 'Doble monitor', 'ACTIVO', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    ('Escritorio Legal 01', 'ESCRITORIO_INDIVIDUAL', 1, 3, 'Edificio C - Zona Ejecutiva', false, true, false, true, 'Impresora local', 'ACTIVO', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+    ('Escritorio Legal 02', 'ESCRITORIO_INDIVIDUAL', 1, 3, 'Edificio C - Zona Ejecutiva', false, true, false, true, 'Impresora local', 'ACTIVO', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
-SELECT setval(
-               'users_id_seq',
-               COALESCE((SELECT MAX(id) FROM users), 1),
-               (SELECT COUNT(*) > 0 FROM users)
-       );
-
-SELECT setval(
-               'spaces_id_seq',
-               COALESCE((SELECT MAX(id) FROM spaces), 1),
-               (SELECT COUNT(*) > 0 FROM spaces)
-       );
-
-SELECT setval(
-               'bookings_id_seq',
-               COALESCE((SELECT MAX(id) FROM bookings), 1),
-               (SELECT COUNT(*) > 0 FROM bookings)
-       );
+SELECT setval('users_id_seq', COALESCE((SELECT MAX(id) FROM users), 1), (SELECT COUNT(*) > 0 FROM users));
+SELECT setval('spaces_id_seq', COALESCE((SELECT MAX(id) FROM spaces), 1), (SELECT COUNT(*) > 0 FROM spaces));
+SELECT setval('bookings_id_seq', COALESCE((SELECT MAX(id) FROM bookings), 1), (SELECT COUNT(*) > 0 FROM bookings));

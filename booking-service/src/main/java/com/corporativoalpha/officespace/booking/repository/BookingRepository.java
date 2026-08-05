@@ -7,6 +7,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.List;
 
@@ -17,6 +18,12 @@ public interface BookingRepository extends JpaRepository<Booking, Long> {
     List<Booking> findAllByOrderByBookingDateDescStartTimeDesc();
 
     List<Booking> findByBookingDateOrderByStartTimeAsc(LocalDate date);
+
+    @Query("SELECT b FROM Booking b WHERE b.status = :status AND " +
+            "(b.bookingDate < :currentDate OR (b.bookingDate = :currentDate AND b.endTime < :currentTime))")
+    List<Booking> findExpiredBookings(@Param("status") BookingStatus status,
+                                      @Param("currentDate") LocalDate currentDate,
+                                      @Param("currentTime") LocalTime currentTime);
 
     long countByBookingDate(LocalDate date);
 

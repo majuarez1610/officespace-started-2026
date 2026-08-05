@@ -18,10 +18,13 @@ import com.corporativoalpha.officespace.booking.security.AuthenticatedUser;
 import com.corporativoalpha.officespace.booking.validator.BookingValidator;
 import com.corporativoalpha.officespace.booking.dto.MyDashboardResponse;
 import lombok.RequiredArgsConstructor;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.List;
 
 @Service
@@ -124,5 +127,26 @@ public class BookingService {
                 bookingRepository.countByUserIdAndStatus(userId, BookingStatus.CANCELADA),
                 bookingRepository.countByUserIdAndStatus(userId, BookingStatus.FINALIZADA)
         );
+    }
+
+    @Scheduled(fixedRate = 60000)
+    @Transactional
+    public void updateExpiredBookings() {
+        LocalDate currentDate = LocalDate.now();
+        LocalTime currentTime = LocalTime.now();
+
+        // 1. Buscar reservas expiradas evaluando fecha y hora correctas
+        List<Booking> expiredBookings = bookingRepository.findExpiredBookings(BookingStatus.ACTIVA, currentDate, currentTime);
+
+        if (!expiredBookings.isEmpty()) {
+            // 2. Cambiar el estado a finalizado
+            for (Booking booking : expiredBookings) {
+                booking.setStatus(BookingStatus.FINALIZADA);
+            }
+
+            // 3. Guardar los cambios en la base de datos
+            bookingRepository.saveAll(expiredBookings);
+            System.out.println("Se actualizaron " + expiredBookings.size() + " reservas expiradas.");
+        }
     }
 }
